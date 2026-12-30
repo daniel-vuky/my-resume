@@ -1,5 +1,50 @@
+/* Dark theme */
+:root {
+  color-scheme: dark;
+  --page: #12161c;
+  --surface: #1b212a;
+  --raised: #262f3b;
+  --line: #2f3946;
+  --text: #e8ebf0;
+  --muted: #a9b3c0;
+  --accent: #F6E05E;
+  --on-accent: #212529;
+}
+
 html, body {
   overflow-x: hidden;
+}
+
+body {
+  background-color: var(--page);
+  color: var(--text);
+}
+
+#header-nav.fixed-top,
+.bg-light {
+  background-color: var(--surface) !important;
+}
+
+.navbar-light .navbar-toggler {
+  border-color: var(--line);
+}
+
+.navbar-light .navbar-toggler-icon {
+  filter: invert(1);
+}
+
+.form-control,
+.form-control:focus {
+  background-color: var(--page);
+  color: var(--text);
+}
+
+.form-control {
+  border-color: var(--line);
+}
+
+.form-control:focus {
+  border-color: var(--accent);
 }
 
 /**
@@ -41,7 +86,7 @@ html {
 
 .nav-link {
   font-weight: 700;
-  color: rgba(0, 0, 0, 0.8) !important;
+  color: var(--text) !important;
 }
 
 .social-nav .nav-link {
@@ -53,7 +98,7 @@ html {
 .nav-link:hover,
 .nav-link:focus,
 .active .nav-link {
-  color: rgba(0, 0, 0, 0.6) !important;
+  color: var(--accent) !important;
 }
 
 /* Hero (intro) section */
@@ -61,17 +106,17 @@ html {
   font-weight: 800;
 }
 
-/* Portrait standing in front of a yellow tile, head above its top edge */
+/* Portrait on a yellow tile, which keeps the dark hair visible */
 .hero-photo {
   position: relative;
   max-width: 420px;
-  margin: 1rem auto 0;
+  margin: 2.5rem auto 0;
 }
 
 .hero-photo::before {
   content: "";
   position: absolute;
-  inset: 17% 0 0;
+  inset: -5% 0 0;
   border-radius: 48px;
   background: #F6E05E;
 }
@@ -90,6 +135,10 @@ html {
   }
 }
 
+.hero-intro {
+  max-width: 34rem;
+}
+
 .hero-contact {
   display: flex;
   flex-wrap: wrap;
@@ -98,7 +147,7 @@ html {
 }
 
 .hero-contact a {
-  color: rgba(0, 0, 0, 0.8);
+  color: var(--text);
   font-weight: 700;
   text-decoration: none;
 }
@@ -249,6 +298,8 @@ footer a:not(.nav-link) {
 }
 
 #scrolltop .btn {
+  border-color: var(--line);
+  background-color: var(--raised);
   padding: 3px 11px;
   border-radius: 50%;
 }
@@ -313,6 +364,55 @@ footer a:not(.nav-link) {
   }
 }
 
+/* Section titles that work as tabs */
+.title-tabs {
+  justify-content: center;
+  gap: 0.5rem 3rem;
+  margin-bottom: 3.5rem;
+}
+
+.title-tab {
+  position: relative;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font-size: 2rem;
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.title-tab:hover,
+.title-tab.active {
+  color: var(--text);
+}
+
+.title-tab.active::after {
+  content: "";
+  position: absolute;
+  top: 100%;
+  left: 50%;
+  width: 125px;
+  height: 30px;
+  margin-left: -62px;
+  background: url("../images/marker.svg") no-repeat;
+}
+
+.title-tab:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: 4px;
+}
+
+@media (max-width: 575.98px) {
+  .title-tabs {
+    gap: 0.5rem 2rem;
+  }
+  .title-tab {
+    font-size: 1.5rem;
+  }
+}
+
 .entry-title a {
   text-decoration: none;
 }
@@ -324,7 +424,7 @@ footer a:not(.nav-link) {
   gap: 1.5rem;
   padding: 3.25rem 2.5rem;
   border-radius: 28px;
-  background: #f4f6f8;
+  background: var(--surface);
 }
 
 .lp-folder {
@@ -334,7 +434,7 @@ footer a:not(.nav-link) {
   padding: 0;
   border: 0;
   background: none;
-  color: #212529;
+  color: var(--text);
   text-align: center;
 }
 
@@ -350,15 +450,15 @@ footer a:not(.nav-link) {
   aspect-ratio: 1;
   margin-bottom: 1.1rem;
   border-radius: 36px;
-  background: #fff;
-  box-shadow: 0 2px 6px rgba(33, 37, 41, 0.06);
+  background: var(--raised);
+  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.3);
   transition: transform 0.25s cubic-bezier(0.2, 0.8, 0.2, 1), box-shadow 0.25s;
 }
 
 .lp-folder:hover .lp-tile,
 .lp-folder:focus-visible .lp-tile {
   transform: translateY(-6px) scale(1.03);
-  box-shadow: 0 14px 28px rgba(33, 37, 41, 0.12);
+  box-shadow: 0 14px 28px rgba(0, 0, 0, 0.45);
 }
 
 .lp-folder:active .lp-tile {
@@ -370,7 +470,7 @@ footer a:not(.nav-link) {
 }
 
 .lp-folder:focus-visible .lp-tile {
-  outline: 3px solid #212529;
+  outline: 3px solid var(--accent);
   outline-offset: 4px;
 }
 
@@ -382,8 +482,8 @@ footer a:not(.nav-link) {
   width: 60px;
   height: 60px;
   border-radius: 16px;
-  background: #F6E05E;
-  color: #212529;
+  background: var(--accent);
+  color: var(--on-accent);
   font-size: 1.75rem;
   line-height: 1;
 }
@@ -402,7 +502,7 @@ footer a:not(.nav-link) {
 }
 
 .lp-count {
-  color: #5c636a;
+  color: var(--muted);
 }
 
 /* Page is locked while a folder is open; --lp-gap replaces its scrollbar */
@@ -432,13 +532,13 @@ footer a:not(.nav-link) {
   overflow: hidden;
   border: 0;
   border-radius: 28px;
-  background: #fff;
-  box-shadow: 0 24px 70px rgba(33, 37, 41, 0.2);
-  color: #212529;
+  background: var(--surface);
+  box-shadow: 0 24px 70px rgba(0, 0, 0, 0.6);
+  color: var(--text);
 }
 
 .lp-panel::backdrop {
-  background: rgba(232, 235, 240, 0.78);
+  background: rgba(9, 11, 15, 0.72);
   -webkit-backdrop-filter: blur(10px);
           backdrop-filter: blur(10px);
   animation: lpFade 0.3s ease-out;
@@ -469,8 +569,8 @@ footer a:not(.nav-link) {
   align-items: center;
   justify-content: space-between;
   padding: 1.25rem 1.25rem 1.25rem 2.5rem;
-  border-bottom: 1px solid #e4e7ec;
-  background: #fff;
+  border-bottom: 1px solid var(--line);
+  background: var(--surface);
 }
 
 .lp-panel-head h3 {
@@ -488,17 +588,31 @@ footer a:not(.nav-link) {
   height: 44px;
   border: 0;
   border-radius: 50%;
-  background: #f1f2f6;
+  background: var(--raised);
   color: inherit;
 }
 
 .lp-close:hover {
-  background: #e2e5ea;
+  background: var(--line);
 }
 
 .lp-close:focus-visible {
-  outline: 3px solid #212529;
+  outline: 3px solid var(--accent);
   outline-offset: 2px;
+}
+
+/* Projects are numbered within their country */
+.lp-projects {
+  counter-reset: project;
+}
+
+.lp-project {
+  counter-increment: project;
+}
+
+.lp-project-head h4::before {
+  content: "#" counter(project) " ";
+  color: var(--muted);
 }
 
 .lp-project {
@@ -506,7 +620,7 @@ footer a:not(.nav-link) {
 }
 
 .lp-project + .lp-project {
-  border-top: 1px solid #e4e7ec;
+  border-top: 1px solid var(--line);
 }
 
 .lp-project-head {
@@ -524,7 +638,7 @@ footer a:not(.nav-link) {
 
 .lp-project-head p {
   margin: 0;
-  color: #495057;
+  color: var(--muted);
   font-weight: 700;
 }
 
@@ -538,7 +652,7 @@ footer a:not(.nav-link) {
 .lp-lead mark {
   padding: 0;
   color: inherit;
-  background: linear-gradient(transparent 58%, #F6E05E 58%, #F6E05E 92%, transparent 92%);
+  background: linear-gradient(transparent 86%, var(--accent) 86%, var(--accent) 94%, transparent 94%);
   -webkit-box-decoration-break: clone;
           box-decoration-break: clone;
 }
@@ -559,14 +673,14 @@ footer a:not(.nav-link) {
 
 .lp-point p {
   margin: 0;
-  color: #495057;
+  color: var(--muted);
 }
 
 .lp-tech {
   margin-top: 1.75rem;
   padding: 1.25rem 1.5rem;
   border-radius: 16px;
-  background: #f4f6f8;
+  background: var(--raised);
 }
 
 .lp-tech dl {
@@ -582,7 +696,7 @@ footer a:not(.nav-link) {
 }
 
 .lp-tech dt {
-  color: #495057;
+  color: var(--muted);
   font-weight: 400;
 }
 
@@ -647,8 +761,23 @@ footer a:not(.nav-link) {
   }
 }
 
-/* Print every folder opened */
+/* Print in light colors, with every folder and tab opened */
 @media print {
+  :root {
+    color-scheme: light;
+    --page: #fff;
+    --surface: #fff;
+    --raised: #f4f6f8;
+    --line: #e4e7ec;
+    --text: #212529;
+    --muted: #495057;
+  }
+  .title-tabs {
+    display: none;
+  }
+  .tab-content > .tab-pane {
+    display: block;
+  }
   .lp-screen,
   .lp-close {
     display: none;

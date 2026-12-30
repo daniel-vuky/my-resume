@@ -98,7 +98,27 @@
     el.textContent = Math.floor(months / 12)
   })
 
+  /**
+   * Services / Skills tabs: the menu links open their own tab
+   */
+  const titleTabs = {
+    '#services': document.getElementById('services-tab'),
+    '#skills': document.getElementById('skills-tab')
+  }
+  const openTitleTab = hash => {
+    const tab = titleTabs[hash]
+    if (tab) (bootstrap.Tab.getInstance(tab) || new bootstrap.Tab(tab)).show()
+  }
+  document.querySelectorAll('a[href="#services"], a[href="#skills"]').forEach(link => {
+    link.addEventListener('click', () => openTitleTab(link.hash))
+  })
+  window.addEventListener('hashchange', () => openTitleTab(location.hash))
+  openTitleTab(location.hash)
 
+  // The two tabs differ in height, so the sections below move
+  Object.values(titleTabs).forEach(tab => {
+    tab.addEventListener('shown.bs.tab', () => AOS.refresh())
+  })
 })();
 
 /**

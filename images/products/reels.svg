@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="270" height="168" viewBox="0 0 270 168" role="img">
+<title>Reels: Turns an idea into a narrated vertical video, approved over Telegram.</title>
+<style>
+.in{animation:in .35s ease-out backwards}
+.cover{transform:scaleX(0);transform-box:fill-box;transform-origin:100% 50%;animation-name:type;animation-fill-mode:backwards}
+.px{animation:px .4s ease-out backwards}
+.cursor{animation:blink 1.1s steps(1) infinite}
+@keyframes in{from{opacity:0}}
+@keyframes type{from{transform:scaleX(1)}to{transform:scaleX(0)}}
+@keyframes px{from{opacity:0}}
+@keyframes blink{50%{opacity:0}}
+@media (prefers-reduced-motion:reduce){*{animation:none!important}}
+</style>
+<rect x=".75" y=".75" width="268.5" height="166.5" rx="10" fill="#ffffff" stroke="#d0d7de" stroke-width="1.5"/><rect x="20" y="22" width="4" height="20" rx="2" fill="#bc4c00"/><text x="34" y="38" fill="#1f2328" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="17" font-weight="700" text-anchor="start" >Reels</text><text x="20" y="70" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" >Turns an idea into a narrated</text><text x="20" y="91" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" >vertical video, approved over</text><text x="20" y="112" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="14" font-weight="400" text-anchor="start" >Telegram.</text><circle cx="26" cy="144" r="5.5" fill="#3572a5"/><text x="38" y="149" fill="#59636e" font-family="-apple-system,BlinkMacSystemFont,'Segoe UI',Helvetica,Arial,sans-serif" font-size="13" font-weight="400" text-anchor="start" >Python</text><text x="250" y="149" fill="#59636e" font-family="ui-monospace,SFMono-Regular,Menlo,Consolas,'Liberation Mono',monospace" font-size="13" font-weight="600" text-anchor="end" >Contact</text>
+</svg>

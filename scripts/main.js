@@ -88,7 +88,88 @@
     )
   }))
 
-  // Add your javascript here
+  /**
+   * Years of experience: full years since the start month (YYYY-MM)
+   */
+  document.querySelectorAll('[data-years-since]').forEach(el => {
+    const [year, month] = el.dataset.yearsSince.split('-').map(Number)
+    const now = new Date()
+    const months = (now.getFullYear() - year) * 12 + now.getMonth() + 1 - month
+    el.textContent = Math.floor(months / 12)
+  })
 
 
+})();
+
+/**
+ * Experience launchpad: a country folder grows into a panel with its projects
+ */
+(function() {
+  "use strict";
+
+  const root = document.documentElement
+  const calm = window.matchMedia('(prefers-reduced-motion: reduce)')
+
+  // Transform that places the panel exactly over the folder tile
+  function overTile(panel, tile) {
+    const from = tile.getBoundingClientRect()
+    const to = panel.getBoundingClientRect()
+    const x = from.left + from.width / 2 - (to.left + to.width / 2)
+    const y = from.top + from.height / 2 - (to.top + to.height / 2)
+    return `translate(${x}px, ${y}px) scale(${from.width / to.width}, ${from.height / to.height})`
+  }
+
+  function open(panel, tile) {
+    // Keep the page from shifting when its scrollbar goes away
+    root.style.setProperty('--lp-gap', window.innerWidth - root.clientWidth + 'px')
+    root.classList.add('lp-lock')
+    panel.showModal()
+    panel.querySelector('.lp-scroll').scrollTop = 0
+    if (calm.matches) return
+
+    panel.animate([
+      { transform: overTile(panel, tile), opacity: 0.4 },
+      { opacity: 1, offset: 0.35 },
+      { transform: 'none', opacity: 1 }
+    ], { duration: 460, easing: 'cubic-bezier(0.2, 0.85, 0.2, 1)' })
+
+    panel.querySelectorAll('.lp-project').forEach((project, i) => {
+      project.animate([
+        { transform: 'translateY(24px)', opacity: 0 },
+        { transform: 'none', opacity: 1 }
+      ], { duration: 380, delay: 160 + i * 90, easing: 'ease-out', fill: 'backwards' })
+    })
+  }
+
+  function close(panel, tile) {
+    if (!panel.open || panel.classList.contains('is-closing')) return
+    const done = () => {
+      panel.classList.remove('is-closing')
+      panel.close()
+      root.classList.remove('lp-lock')
+    }
+    if (calm.matches) return done()
+
+    panel.classList.add('is-closing')
+    panel.animate([
+      { transform: 'none', opacity: 1 },
+      { transform: overTile(panel, tile), opacity: 0 }
+    ], { duration: 240, easing: 'cubic-bezier(0.4, 0, 0.8, 0.4)' }).finished.then(done, done)
+  }
+
+  document.querySelectorAll('[data-lp-open]').forEach(folder => {
+    const panel = document.getElementById(folder.dataset.lpOpen)
+    const tile = folder.querySelector('.lp-tile')
+
+    folder.addEventListener('click', () => open(panel, tile))
+    panel.querySelector('[data-lp-close]').addEventListener('click', () => close(panel, tile))
+    panel.addEventListener('click', event => {
+      // The panel has no padding, so only a backdrop click hits the dialog itself
+      if (event.target === panel) close(panel, tile)
+    })
+    panel.addEventListener('cancel', event => {
+      event.preventDefault()
+      close(panel, tile)
+    })
+  })
 })();

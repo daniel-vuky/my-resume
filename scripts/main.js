@@ -41,6 +41,19 @@
   };
 
   /**
+   * Phone menu: close it when a link is chosen. It closes without animation,
+   * so the page has its final height before the browser scrolls to the section
+   */
+  const menu = document.getElementById('navbarSupportedContent')
+  menu.addEventListener('click', event => {
+    if (!event.target.closest('a') || !menu.classList.contains('show')) return
+    menu.style.transition = 'none'
+    menu.addEventListener('hidden.bs.collapse', () => { menu.style.transition = '' }, { once: true })
+    bootstrap.Collapse.getInstance(menu).hide()
+    window.onscroll()
+  })
+
+  /**
    * Masonry Grid
    */
   var elem = document.querySelector('.grid');

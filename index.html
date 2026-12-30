@@ -5,6 +5,7 @@
     <meta charset="UTF-8">
     <meta http-equiv="X-UA-Compatible" content="IE=edge">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#1b212a">
     <title>Daniel Vu</title>
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="crossorigin"/>
     <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@300;400;700;800&amp;display=swap"/>
@@ -32,7 +33,6 @@
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation"><span class="navbar-toggler-icon"></span></button>
           <div class="collapse navbar-collapse" id="navbarSupportedContent">
             <ul class="navbar-nav ms-auto me-2">
-              <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
               <li class="nav-item"><a class="nav-link" href="#services">Services</a></li>
               <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
               <li class="nav-item"><a class="nav-link" href="#experience">Experience</a></li>
@@ -58,6 +58,7 @@
             <p class="lead text-uppercase mb-1">Hello!</p>
             <h1 class="intro-title marker" data-aos="fade-left" data-aos-delay="50">I’m Daniel Vu</h1>
             <p class="lead fw-normal mt-3" data-aos="fade-up" data-aos-delay="100">Full-stack Software Engineer / Technical Architect</p>
+            <p class="hero-intro" data-aos="fade-up" data-aos-delay="150">I'm a full-stack software engineer and technical architect working across web, apps, cloud and security. With <span data-years-since="2019-01">7</span>+ years of hands-on experience, I started in e-commerce back ends and now take systems from the first diagram to production, for clients in the Netherlands, Canada, Australia and Thailand.</p>
             <div class="social-nav" data-aos="fade-up" data-aos-delay="200">
               <nav role="navigation">
                 <ul class="nav justify-content-left">
@@ -81,78 +82,70 @@
   </div>
   <div class="wave-bg"></div>
 </header>
-<div class="section pt-4 px-3 px-lg-4" id="about">
-  <div class="container-narrow">
-    <div class="row">
-      <div class="col-12">
-        <h2 class="h4 my-2">Hello! I’m Daniel Vu.</h2>
-        <p>I'm a full-stack software engineer and technical architect working across web, apps, cloud and security. With <span data-years-since="2019-01">7</span>+ years of hands-on experience, I started in e-commerce back ends and now take systems from the first diagram to production, for clients in the Netherlands, Canada, Australia and Thailand.</p>
-      </div>
-    </div>
-  </div>
-</div>
+<div class="section" id="skills"></div>
 <div class="section px-3 px-lg-4 pt-5" id="services">
   <div class="container-narrow">
-    <div class="text-center mb-5">
-      <h2 class="marker marker-center">My Services</h2>
-    </div>
-    <div class="text-center">
-      <p class="mx-auto mb-3" style="max-width:600px"> I offer services for websites, applications, cloud and security. I can quickly maximize timely deliverables.</p>
-    </div>
-    <div class="row py-3">
-      <div class="col-6 col-lg-3 mb-4 text-center" data-aos="fade-up" data-aos-delay="100"><img class="mb-2" src="images/services/web-design.svg" width="96" height="96" alt="web design"/>
-        <div class="h5">Web Development</div>
+    <h2 class="visually-hidden">Services and skills</h2>
+    <ul class="nav title-tabs" role="tablist">
+      <li role="presentation"><button class="title-tab active" id="services-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#services-panel" aria-controls="services-panel" aria-selected="true">My Services</button></li>
+      <li role="presentation"><button class="title-tab" id="skills-tab" type="button" role="tab" data-bs-toggle="tab" data-bs-target="#skills-panel" aria-controls="skills-panel" aria-selected="false">My Skills</button></li>
+    </ul>
+    <div class="tab-content">
+      <div class="tab-pane active" id="services-panel" role="tabpanel" aria-labelledby="services-tab">
+        <div class="text-center">
+          <p class="mx-auto mb-3" style="max-width:600px"> I offer services for websites, applications, cloud and security. I can quickly maximize timely deliverables.</p>
+        </div>
+        <div class="row py-3">
+          <div class="col-6 col-lg-3 mb-4 text-center" data-aos="fade-up" data-aos-delay="100"><img class="mb-2" src="images/services/web-design.svg" width="96" height="96" alt="web design"/>
+            <div class="h5">Web Development</div>
+          </div>
+          <div class="col-6 col-lg-3 mb-4 text-center" data-aos="fade-up" data-aos-delay="200"><img class="mb-2" src="images/services/app-development.svg" width="96" height="96" alt="app development"/>
+            <div class="h5">App Development</div>
+          </div>
+          <div class="col-6 col-lg-3 mb-4 text-center" data-aos="fade-up" data-aos-delay="300"><img class="mb-2" src="images/services/cloud.svg" width="96" height="96" alt="cloud"/>
+            <div class="h5">Cloud &amp; DevOps</div>
+          </div>
+          <div class="col-6 col-lg-3 mb-4 text-center" data-aos="fade-up" data-aos-delay="400"><img class="mb-2" src="images/services/security.svg" width="96" height="96" alt="security"/>
+            <div class="h5">Security</div>
+          </div>
+        </div>
       </div>
-      <div class="col-6 col-lg-3 mb-4 text-center" data-aos="fade-up" data-aos-delay="200"><img class="mb-2" src="images/services/app-development.svg" width="96" height="96" alt="app development"/>
-        <div class="h5">App Development</div>
-      </div>
-      <div class="col-6 col-lg-3 mb-4 text-center" data-aos="fade-up" data-aos-delay="300"><img class="mb-2" src="images/services/cloud.svg" width="96" height="96" alt="cloud"/>
-        <div class="h5">Cloud &amp; DevOps</div>
-      </div>
-      <div class="col-6 col-lg-3 mb-4 text-center" data-aos="fade-up" data-aos-delay="400"><img class="mb-2" src="images/services/security.svg" width="96" height="96" alt="security"/>
-        <div class="h5">Security</div>
-      </div>
-    </div>
-  </div>
-</div>
-<div class="section px-3 px-lg-4 pt-5" id="skills">
-  <div class="container-narrow">
-    <div class="text-center mb-5">
-      <h2 class="marker marker-center">My Skills</h2>
-    </div>
-    <div class="bg-light p-3">
-      <div class="row">
-        <div class="col-md-6 col-lg-4 py-2">
-          <h3 class="h6 fw-bolder mb-1">Backend</h3>
-          <div>JavaScript (TypeScript/Node.js), Go, Python, PHP</div>
-        </div>
-        <div class="col-md-6 col-lg-4 py-2">
-          <h3 class="h6 fw-bolder mb-1">Frontend</h3>
-          <div>TypeScript, JavaScript, React, Next.js, KnockoutJS, HTML, CSS</div>
-        </div>
-        <div class="col-md-6 col-lg-4 py-2">
-          <h3 class="h6 fw-bolder mb-1">Commerce</h3>
-          <div>Commerce Enterprise, Commerce Cloud, Commerce B2B</div>
-        </div>
-        <div class="col-md-6 col-lg-4 py-2">
-          <h3 class="h6 fw-bolder mb-1">APIs and integration</h3>
-          <div>GraphQL, REST, gRPC, microservices, ERP, payment gateways, shipping carriers</div>
-        </div>
-        <div class="col-md-6 col-lg-4 py-2">
-          <h3 class="h6 fw-bolder mb-1">Cloud and DevOps</h3>
-          <div>AWS, Microsoft Azure, Google Cloud, Docker</div>
-        </div>
-        <div class="col-md-6 col-lg-4 py-2">
-          <h3 class="h6 fw-bolder mb-1">Data</h3>
-          <div>PostgreSQL, MySQL, MongoDB, Redis</div>
-        </div>
-        <div class="col-md-6 col-lg-4 py-2">
-          <h3 class="h6 fw-bolder mb-1">Low-code</h3>
-          <div>OutSystems</div>
-        </div>
-        <div class="col-md-6 col-lg-4 py-2">
-          <h3 class="h6 fw-bolder mb-1">Security</h3>
-          <div>Pentest</div>
+      <div class="tab-pane" id="skills-panel" role="tabpanel" aria-labelledby="skills-tab">
+        <div class="bg-light p-3">
+          <div class="row">
+            <div class="col-md-6 col-lg-4 py-2">
+              <h3 class="h6 fw-bolder mb-1">Backend</h3>
+              <div>JavaScript (TypeScript/Node.js), Go, Python, PHP</div>
+            </div>
+            <div class="col-md-6 col-lg-4 py-2">
+              <h3 class="h6 fw-bolder mb-1">Frontend</h3>
+              <div>TypeScript, JavaScript, React, Next.js, KnockoutJS, HTML, CSS</div>
+            </div>
+            <div class="col-md-6 col-lg-4 py-2">
+              <h3 class="h6 fw-bolder mb-1">Commerce</h3>
+              <div>Commerce Enterprise, Commerce Cloud, Commerce B2B</div>
+            </div>
+            <div class="col-md-6 col-lg-4 py-2">
+              <h3 class="h6 fw-bolder mb-1">APIs and integration</h3>
+              <div>GraphQL, REST, gRPC, microservices, ERP, payment gateways, shipping carriers</div>
+            </div>
+            <div class="col-md-6 col-lg-4 py-2">
+              <h3 class="h6 fw-bolder mb-1">Cloud and DevOps</h3>
+              <div>AWS, Microsoft Azure, Google Cloud, Docker</div>
+            </div>
+            <div class="col-md-6 col-lg-4 py-2">
+              <h3 class="h6 fw-bolder mb-1">Data</h3>
+              <div>PostgreSQL, MySQL, MongoDB, Redis</div>
+            </div>
+            <div class="col-md-6 col-lg-4 py-2">
+              <h3 class="h6 fw-bolder mb-1">Low-code</h3>
+              <div>OutSystems</div>
+            </div>
+            <div class="col-md-6 col-lg-4 py-2">
+              <h3 class="h6 fw-bolder mb-1">Security</h3>
+              <div>Pentest</div>
+            </div>
+          </div>
         </div>
       </div>
     </div>
@@ -734,6 +727,6 @@
     <script src="./scripts/purecounter.min.js?ver=1.2.0"></script>
     <script src="./scripts/bootstrap.bundle.min.js?ver=1.2.0"></script>
     <script src="./scripts/aos.min.js?ver=1.2.0"></script>
-    <script src="./scripts/main.js?ver=1.4.1"></script>
+    <script src="./scripts/main.js?ver=1.4.2"></script>
   </body>
 </html>

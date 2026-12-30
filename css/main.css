@@ -501,6 +501,20 @@ footer a:not(.nav-link) {
   outline-offset: 2px;
 }
 
+/* Projects are numbered within their country */
+.lp-projects {
+  counter-reset: project;
+}
+
+.lp-project {
+  counter-increment: project;
+}
+
+.lp-project-head h4::before {
+  content: "#" counter(project) " ";
+  color: #5c636a;
+}
+
 .lp-project {
   padding: 2.25rem 2.5rem 2.5rem;
 }
